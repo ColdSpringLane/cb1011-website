@@ -8,5 +8,10 @@ html {
 
 body {
   font-family: 'Inter', system-ui, sans-serif;
-  @apply bg-slate-50 text-slate-900 antialiased;
+  @apply text-slate-900 antialiased;
+  background-image: linear-gradient(rgba(247, 245, 240, 0.9), rgba(247, 245, 240, 0.9)), url('./assets/CB1011_Schematic_Preview.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
 }

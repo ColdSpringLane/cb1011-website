@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react'
+import CBTechsSection from './CBTechs'
+import schematicHero from './assets/CB1011_Schematic_Preview.png'
 
 function App() {
   const [scrolled, setScrolled] = useState(false)
@@ -16,25 +18,23 @@ function App() {
     { name: 'App', href: '#app' },
     { name: 'Security', href: '#security' },
     { name: 'Tech', href: '#tech' },
+    { name: 'CBTechs', href: '#cbtechs' },
   ]
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-transparent">
       {/* Navbar */}
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white/95 backdrop-blur shadow-sm' : 'bg-transparent'}`}>
+      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white/95 backdrop-blur shadow-sm text-slate-700' : 'bg-transparent text-white'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
-            <a href="#" className="text-2xl font-extrabold text-ranch-700 tracking-tight">CB1011</a>
+            <a href="#" className={`text-2xl font-extrabold tracking-tight ${scrolled ? 'text-ranch-700' : 'text-white'}`}>CB1011</a>
             <div className="hidden md:flex items-center space-x-8">
               {navLinks.map((link) => (
-                <a key={link.name} href={link.href} className="text-sm font-medium text-slate-600 hover:text-ranch-600 transition-colors">
+                <a key={link.name} href={link.href} className={`text-sm font-medium transition-colors ${scrolled ? 'text-slate-600 hover:text-ranch-600' : 'text-white/90 hover:text-ranch-300'}`}>
                   {link.name}
                 </a>
               ))}
             </div>
-            <a href="#app" className="px-4 py-2 text-sm font-semibold text-white bg-ranch-600 rounded-lg hover:bg-ranch-700 transition-colors">
-              Get the App
-            </a>
           </div>
         </div>
       </nav>
@@ -42,29 +42,40 @@ function App() {
       {/* Hero */}
       <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
         <div className="absolute inset-0 -z-10 bg-gradient-to-br from-sky-950 via-slate-900 to-ranch-900" />
-        <div className="absolute inset-0 -z-10 opacity-30 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-ranch-400 via-transparent to-transparent" />
+        <div className="absolute inset-0 -z-10 opacity-30 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-tangerine-400 via-transparent to-transparent" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 border border-white/10 text-ranch-300 text-sm font-medium mb-6">
-              <span>Live STM32 telemetry + Supabase cloud</span>
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 border border-white/10 text-ranch-300 text-sm font-medium mb-6">
+                <span>Live STM32 telemetry + Supabase cloud</span>
+              </div>
+              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-tight mb-6">
+                CB1011 <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-tangerine-400 to-ranch-400">
+                  Ranch Intelligence
+                </span>
+              </h1>
+              <p className="text-lg sm:text-xl text-slate-300 mb-8 leading-relaxed">
+                A fully integrated drone platform built for ranchers, farmers, and land managers. 
+                Real-time sensor telemetry, AI-powered insights, and a mobile command center in one system.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <a href="#sensors" className="px-6 py-3 text-center font-semibold text-slate-900 bg-white/95 rounded-xl hover:bg-slate-100 transition-colors">
+                  Explore the Sensors
+                </a>
+                <a href="#app" className="px-6 py-3 text-center font-semibold text-white border border-white/20 rounded-xl hover:bg-white/10 transition-colors">
+                  See the Mobile App
+                </a>
+              </div>
             </div>
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-tight mb-6">
-              CB1011 <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-ranch-400 to-sky-400">
-                Ranch Intelligence
-              </span>
-            </h1>
-            <p className="text-lg sm:text-xl text-slate-300 mb-8 leading-relaxed">
-              A fully integrated drone platform built for ranchers, farmers, and land managers. 
-              Real-time sensor telemetry, AI-powered insights, and a mobile command center in one system.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <a href="#sensors" className="px-6 py-3 text-center font-semibold text-slate-900 bg-white rounded-xl hover:bg-slate-100 transition-colors">
-                Explore the Sensors
-              </a>
-              <a href="#app" className="px-6 py-3 text-center font-semibold text-white border border-white/20 rounded-xl hover:bg-white/10 transition-colors">
-                See the Mobile App
-              </a>
+
+            <div className="hidden lg:flex items-center justify-center" style={{ perspective: '1000px' }}>
+              <img
+                src={schematicHero}
+                alt="CB1011 schematic"
+                className="w-full max-w-md rounded-2xl border-2 border-tangerine-500/50 shadow-[0_0_40px_rgba(249,115,22,0.5)] drop-shadow-[0_0_30px_rgba(14,165,233,0.5)] animate-spin-3d"
+                style={{ transformStyle: 'preserve-3d' }}
+              />
             </div>
           </div>
         </div>
@@ -99,7 +110,7 @@ function App() {
                 ))}
               </ul>
             </div>
-            <div className="bg-white rounded-2xl shadow-xl border border-slate-100 p-8">
+            <div className="bg-white/95 rounded-2xl shadow-xl border border-slate-100 p-8">
               <h3 className="text-xl font-bold text-slate-900 mb-4">System Architecture</h3>
               <div className="space-y-4">
                 {[
@@ -108,7 +119,7 @@ function App() {
                   { label: 'Supabase Cloud', desc: 'Auth + sensor_readings database' },
                   { label: 'React Native App', desc: 'Expo + live telemetry UI' },
                 ].map((layer) => (
-                  <div key={layer.label} className="flex items-start p-4 rounded-xl bg-slate-50">
+                  <div key={layer.label} className="flex items-start p-4 rounded-xl bg-slate-50/95">
                     <div className="w-10 h-10 rounded-lg bg-ranch-100 text-ranch-700 flex items-center justify-center font-bold text-sm mr-4">
                       {layer.label[0]}
                     </div>
@@ -125,7 +136,7 @@ function App() {
       </section>
 
       {/* Sensors */}
-      <section id="sensors" className="py-20 bg-white">
+      <section id="sensors" className="py-20 bg-white/95">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Sensor Payload</h2>
@@ -145,7 +156,7 @@ function App() {
               { name: 'Disease Camera', desc: 'Computer vision for disease detection and severity scoring', field: 'disease_detected' },
               { name: 'STM32 Link', desc: 'Telemetry bridge status and last-read timestamp', field: 'stm32_connected' },
             ].map((sensor) => (
-              <div key={sensor.name} className="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-ranch-300 transition-colors">
+              <div key={sensor.name} className="p-6 rounded-2xl bg-slate-50/95 border border-slate-100 hover:border-ranch-300 transition-colors">
                 <h3 className="text-lg font-bold text-slate-900 mb-2">{sensor.name}</h3>
                 <p className="text-sm text-slate-600">{sensor.desc}</p>
                 {(sensor as any).status && (
@@ -181,7 +192,7 @@ function App() {
                   { label: 'Flush Interval', value: '30s' },
                   { label: 'Retention', value: '7 days' },
                 ].map((stat) => (
-                  <div key={stat.label} className="p-4 bg-white rounded-xl shadow-sm border border-slate-100">
+                  <div key={stat.label} className="p-4 bg-white/95 rounded-xl shadow-sm border border-slate-100">
                     <div className="text-sm text-slate-500">{stat.label}</div>
                     <div className="text-2xl font-bold text-ranch-700">{stat.value}</div>
                   </div>
@@ -215,7 +226,7 @@ function App() {
       </section>
 
       {/* Mobile App */}
-      <section id="app" className="py-20 bg-white">
+      <section id="app" className="py-20 bg-white/95">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Mobile Command Center</h2>
@@ -234,7 +245,7 @@ function App() {
               { title: 'Telemetry Stream', desc: 'Live numeric readouts pushed from the Python backend.' },
               { title: 'Emergency Stop', desc: 'One-tap motor cut and return-to-ground control.' },
             ].map((feature) => (
-              <div key={feature.title} className="p-6 rounded-2xl bg-slate-50 border border-slate-100">
+              <div key={feature.title} className="p-6 rounded-2xl bg-slate-50/95 border border-slate-100">
                 <h3 className="text-lg font-bold text-slate-900 mb-2">{feature.title}</h3>
                 <p className="text-sm text-slate-600">{feature.desc}</p>
               </div>
@@ -318,6 +329,8 @@ function App() {
         </div>
       </section>
 
+      <CBTechsSection />
+
       {/* Footer / CTA */}
       <section className="py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -329,7 +342,7 @@ function App() {
             <a href="#sensors" className="px-8 py-4 text-lg font-semibold text-white bg-ranch-600 rounded-xl hover:bg-ranch-700 transition-colors">
               Explore Sensors
             </a>
-            <a href="https://github.com/ColdSpringLane/cb1011" target="_blank" rel="noopener noreferrer" className="px-8 py-4 text-lg font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors">
+            <a href="https://github.com/ColdSpringLane/cb1011" target="_blank" rel="noopener noreferrer" className="px-8 py-4 text-lg font-semibold text-slate-700 bg-white/95 border border-slate-200 rounded-xl hover:bg-slate-50/95 transition-colors">
               View on GitHub
             </a>
           </div>
